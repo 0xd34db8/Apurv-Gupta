@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import StreakBurst from "../ui/StreakBurst";
 import { motion } from "framer-motion";
 import F22 from "../../assets/Wireframes/F22.png";
 import WireframeOverlay from "../ui/WireframeOverlay";
 import fm from "front-matter";
+import { ArrowRight, ArrowLeft } from "lucide-react";
 
 interface BlogMeta {
   title: string;
@@ -20,6 +21,33 @@ const blogFiles = import.meta.glob("../../content/blogs/*.md", {
 
 export default function Blogs() {
   const [blogs, setBlogs] = useState<BlogMeta[]>([]);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const handleScroll = () => {
+    if (!carouselRef.current) return;
+    const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current;
+    if (scrollWidth <= clientWidth) return;
+    const maxScroll = scrollWidth - clientWidth;
+    const progress = scrollLeft / maxScroll;
+    const index = Math.round(progress * (blogs.length - 1));
+    setActiveIndex(Math.min(Math.max(0, index), blogs.length - 1));
+  };
+
+  const scrollToBlog = (index: number) => {
+    if (!carouselRef.current) return;
+    const container = carouselRef.current;
+    const card = container.children[index] as HTMLElement | undefined;
+    if (card) {
+      const cardLeft = card.offsetLeft;
+      const cardWidth = card.clientWidth;
+      const containerWidth = container.clientWidth;
+      container.scrollTo({
+        left: cardLeft - (containerWidth - cardWidth) / 2,
+        behavior: "smooth",
+      });
+    }
+  };
 
   useEffect(() => {
     const loadBlogs = async () => {
@@ -27,17 +55,14 @@ export default function Blogs() {
         Object.entries(blogFiles).map(async ([path, load]) => {
           const raw = (await load()) as string;
           const { attributes } = fm<Omit<BlogMeta, "slug">>(raw);
-          const slug = path
-            .split("/")
-            .pop()!
-            .replace(/\.md$/, "");
+          const slug = path.split("/").pop()!.replace(/\.md$/, "");
           return { ...attributes, slug };
-        })
+        }),
       );
 
       // Sort by date descending
       entries.sort(
-        (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+        (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
       );
 
       setBlogs(entries);
@@ -78,7 +103,8 @@ export default function Blogs() {
       <div
         className="absolute inset-x-0 bottom-0 h-28 md:h-40 pointer-events-none z-10"
         style={{
-          background: "linear-gradient(to top, #050a15 0%, #050a15 20%, transparent 100%)",
+          background:
+            "linear-gradient(to top, #050a15 0%, #050a15 20%, transparent 100%)",
         }}
       />
 
@@ -108,7 +134,32 @@ export default function Blogs() {
           />
         </h2>
 
-        <div className="flex overflow-x-auto md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 pb-4 -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 snap-x snap-mandatory no-scrollbar">
+        {/* Mobile scroll indication */}
+        {blogs.length > 1 && (
+          <div className="md:hidden flex items-center justify-between text-xs font-mono text-gray-400 mb-4 px-1">
+            <div className="flex items-center gap-2 text-blue-400">
+              <motion.span className="inline-flex items-center shrink-0">
+                {activeIndex === blogs.length - 1 ? (
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                ) : (
+                  <ArrowRight className="w-3.5 h-3.5" />
+                )}
+              </motion.span>
+              <span className="tracking-wide">
+                {activeIndex === blogs.length - 1 ? "see more" : "see more"}
+              </span>
+            </div>
+            <span className="text-gray-500 font-mono text-[11px] shrink-0">
+              {activeIndex + 1} / {blogs.length}
+            </span>
+          </div>
+        )}
+
+        <div
+          ref={carouselRef}
+          onScroll={handleScroll}
+          className="flex overflow-x-auto md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 pb-4 -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 snap-x snap-mandatory no-scrollbar"
+        >
           {blogs.map((blog, i) => (
             <motion.a
               href={`/blog/${blog.slug}`}
@@ -151,6 +202,25 @@ export default function Blogs() {
             </motion.a>
           ))}
         </div>
+
+        {/* Mobile pagination dots indicator */}
+        {blogs.length > 1 && (
+          <div className="md:hidden flex justify-center items-center gap-2 mt-4">
+            {blogs.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                aria-label={`Scroll to blog ${idx + 1}`}
+                onClick={() => scrollToBlog(idx)}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  activeIndex === idx
+                    ? "w-6 bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.6)]"
+                    : "w-1.5 bg-white/20 hover:bg-white/40"
+                }`}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

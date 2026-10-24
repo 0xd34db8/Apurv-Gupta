@@ -1,8 +1,8 @@
 ---
-title: 'Building a Universal AI Copilot: Why "Dumb" Engineering Always Wins'
+title: 'Building a Universal AI text-assistant: Why "Dumb" Engineering Always Wins'
 description: "How bypassing complex API integrations for OS-level clipboard manipulation led to a free, virtually indestructible AI text agent."
 date: "October 25, 2026"
-tags: ["AI", "AutoHotkey", "Automation", "Notion", "Productivity"]
+tags: ["AI", "AutoHotkey", "Automation", "Notion", "Productivity", "LLM"]
 ---
 
 # Building a Universal AI Copilot: Why "Dumb" Engineering Always Wins

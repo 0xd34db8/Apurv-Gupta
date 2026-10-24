@@ -1,13 +1,11 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 const Footer: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    // Check if mobile on mount
     const checkMobile = () => {
       setIsMobile(window.innerWidth < 768);
     };
@@ -20,17 +18,8 @@ const Footer: React.FC = () => {
 
       const rect = footer.getBoundingClientRect();
 
-      // If mobile, immediately visible
       if (rect.top <= window.innerHeight || window.innerWidth < 768) {
         setIsVisible(true);
-
-        if (videoRef.current) {
-          const video = videoRef.current;
-          const freezeTime = 4.5;
-          video.currentTime = freezeTime;
-          video.play().catch(() => {});
-          video.pause();
-        }
 
         if (rect.top <= window.innerHeight) {
           window.removeEventListener("scroll", checkVisibility);
@@ -58,15 +47,12 @@ const Footer: React.FC = () => {
           duration: isMobile ? 0 : 0.9,
           ease: [0.43, 0.13, 0.23, 0.96],
         }}
-        className="absolute bottom-0 left-0"
+        className="absolute bottom-4 sm:bottom-6 md:bottom-0 left-0"
       >
-        <video
-          ref={videoRef}
-          src="/LOGO_old.webm"
-          className="md:ml-30 mb-20 md:mb-0 h-32 sm:h-40 md:h-80 pointer-events-none z-0"
-          muted
-          playsInline
-          preload="auto"
+        <img
+          src="/Footer_LOGO.png"
+          alt="Logo"
+          className="md:ml-30 h-28 sm:h-36 md:h-80 pointer-events-none z-0"
         />
       </motion.div>
     </footer>
