@@ -65,7 +65,11 @@ export default function Hero({ startAnimation = true }: HeroProps) {
       {/* Background glow */}
       <motion.div
         initial={{ scale: 0.8, opacity: 0 }}
-        animate={startAnimation ? { scale: 1, opacity: 0.2 } : { scale: 0.8, opacity: 0 }}
+        animate={
+          startAnimation
+            ? { scale: 1, opacity: 0.2 }
+            : { scale: 0.8, opacity: 0 }
+        }
         transition={{ duration: 2.5, ease: "easeOut" }}
         className="absolute top-1/4 -left-10 w-[60vw] md:w-[30vw] h-[60vw] md:h-[30vw] bg-[hsl(220,100%,15%)] rounded-full blur-[80px] md:blur-[120px] pointer-events-none"
       />
@@ -81,7 +85,6 @@ export default function Hero({ startAnimation = true }: HeroProps) {
               Based In Varanasi
             </p>
           </div>
-
         </motion.div>
 
         {/* Title */}
@@ -90,8 +93,17 @@ export default function Hero({ startAnimation = true }: HeroProps) {
           className="text-[14vw] md:text-[12vw] leading-[0.9] md:leading-[0.8] font-bold uppercase tracking-tighter mb-8 md:mb-4"
         >
           <motion.span
-            initial={{ y: 80, opacity: 0, rotateX: -40, transformPerspective: 500 }}
-            animate={startAnimation ? { y: 0, opacity: 1, rotateX: 0 } : { y: 80, opacity: 0, rotateX: -40 }}
+            initial={{
+              y: 80,
+              opacity: 0,
+              rotateX: -40,
+              transformPerspective: 500,
+            }}
+            animate={
+              startAnimation
+                ? { y: 0, opacity: 1, rotateX: 0 }
+                : { y: 80, opacity: 0, rotateX: -40 }
+            }
             transition={{ duration: 1.4, ease: [0.19, 1, 0.22, 1], delay: 0.1 }}
             style={{ x: greetingX, transformOrigin: "bottom center" }}
             className="inline-block font-light bg-linear-to-r from-gray-500 via-white to-gray-500 bg-clip-text text-transparent md:pb-4"
@@ -102,9 +114,22 @@ export default function Hero({ startAnimation = true }: HeroProps) {
           <br />
 
           <motion.span
-            initial={{ y: 80, opacity: 0, rotateX: -40, transformPerspective: 500 }}
-            animate={startAnimation ? { y: 0, opacity: 1, rotateX: 0 } : { y: 80, opacity: 0, rotateX: -40 }}
-            transition={{ duration: 1.4, ease: [0.19, 1, 0.22, 1], delay: 0.25 }}
+            initial={{
+              y: 80,
+              opacity: 0,
+              rotateX: -40,
+              transformPerspective: 500,
+            }}
+            animate={
+              startAnimation
+                ? { y: 0, opacity: 1, rotateX: 0 }
+                : { y: 80, opacity: 0, rotateX: -40 }
+            }
+            transition={{
+              duration: 1.4,
+              ease: [0.19, 1, 0.22, 1],
+              delay: 0.25,
+            }}
             style={{ x: nameX, transformOrigin: "bottom center" }}
             className="inline-block md:block whitespace-nowrap bg-linear-to-r from-white via-gray-400 to-white bg-clip-text text-transparent font-light md:text-right md:pb-4 md:pr-2"
           >
@@ -128,10 +153,18 @@ export default function Hero({ startAnimation = true }: HeroProps) {
             className="lg:col-span-8 order-2 lg:order-1"
           >
             <div className="flex flex-col sm:flex-row gap-4 items-center">
-              <a href="https://docs.google.com/document/d/1mYTdEVDyZMmXxMx7vwNjd6SRd24S4fQJEQdFvcjez1E/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+              <a
+                href="https://docs.google.com/document/d/1XJ2SIP_iLDlANANQsvQIJP8Ra5CR1iG5/edit?usp=sharing&ouid=113285299001805701589&rtpof=true&sd=true"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <GlowButton label="RESUME" />
               </a>
-              <a href="https://github.com/0xd34db8/" target="_blank" rel="noopener noreferrer">
+              <a
+                href="https://github.com/0xd34db8/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <WhiteButton label="Source Code / GitHub" />
               </a>
             </div>
@@ -153,7 +186,11 @@ export default function Hero({ startAnimation = true }: HeroProps) {
                       className="flex items-center gap-2 hover:text-[hsl(220,100%,60%)] transition-colors cursor-default group overflow-hidden"
                     >
                       <span className="w-4 h-px bg-white/20 group-hover:bg-[hsl(220,100%,60%)] transition-colors" />
-                      <StreakBurst text={label} delay={1.2 + i * 0.1} playAnimation={startAnimation} />
+                      <StreakBurst
+                        text={label}
+                        delay={1.2 + i * 0.1}
+                        playAnimation={startAnimation}
+                      />
                     </li>
                   ),
                 )}
@@ -174,7 +211,7 @@ export default function Hero({ startAnimation = true }: HeroProps) {
           className="text-[10px] font-mono text-gray-700 uppercase tracking-[1em]"
           style={{ writingMode: "vertical-rl" }}
         >
-          Scroll to Explore / 2026 Portfolio
+          Scroll to Explore
         </p>
       </motion.div>
     </motion.section>
